@@ -1,0 +1,87 @@
+{
+  "taxes" : {
+    "rate" : 0.20,
+    "exemptionThreshold" : 20000
+  },
+  "stocks" : [ {
+    "symbol" : "AAPL",
+    "name" : "Apple Inc.",
+    "dayPrice" : 10.00
+  }, {
+    "symbol" : "MSFT",
+    "name" : "Microsoft Corp.",
+    "dayPrice" : 15.32
+  }, {
+    "symbol" : "GOOG",
+    "name" : "Alphabet Inc.",
+    "dayPrice" : 130
+  }, {
+    "symbol" : "AMZN",
+    "name" : "Amazon.com Inc.",
+    "dayPrice" : 185.50
+  }, {
+    "symbol" : "META",
+    "name" : "Meta Platforms Inc.",
+    "dayPrice" : 510.25
+  }, {
+    "symbol" : "NVDA",
+    "name" : "NVIDIA Corp.",
+    "dayPrice" : 875.40
+  }, {
+    "symbol" : "TSLA",
+    "name" : "Tesla Inc.",
+    "dayPrice" : 245.80
+  }, {
+    "symbol" : "NFLX",
+    "name" : "Netflix Inc.",
+    "dayPrice" : 630.15
+  }, {
+    "symbol" : "AMD",
+    "name" : "Advanced Micro Devices Inc.",
+    "dayPrice" : 162.30
+  }, {
+    "symbol" : "INTC",
+    "name" : "Intel Corp.",
+    "dayPrice" : 32.75
+  }, {
+    "symbol" : "IBM",
+    "name" : "International Business Machines Corp.",
+    "dayPrice" : 188.90
+  }, {
+    "symbol" : "ORCL",
+    "name" : "Oracle Corp.",
+    "dayPrice" : 142.60
+  }, {
+    "symbol" : "JPM",
+    "name" : "JPMorgan Chase & Co.",
+    "dayPrice" : 198.45
+  }, {
+    "symbol" : "BAC",
+    "name" : "Bank of America Corp.",
+    "dayPrice" : 39.20
+  }, {
+    "symbol" : "V",
+    "name" : "Visa Inc.",
+    "dayPrice" : 278.10
+  }, {
+    "symbol" : "MA",
+    "name" : "Mastercard Inc.",
+    "dayPrice" : 465.70
+  }, {
+    "symbol" : "DIS",
+    "name" : "The Walt Disney Co.",
+    "dayPrice" : 112.35
+  }, {
+    "symbol" : "KO",
+    "name" : "The Coca-Cola Co.",
+    "dayPrice" : 62.80
+  }, {
+    "symbol" : "PEP",
+    "name" : "PepsiCo Inc.",
+    "dayPrice" : 171.25
+  }, {
+    "symbol" : "WMT",
+    "name" : "Walmart Inc.",
+    "dayPrice" : 68.40
+  } ]
+}

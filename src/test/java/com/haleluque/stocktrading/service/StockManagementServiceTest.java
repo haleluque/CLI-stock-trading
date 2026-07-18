@@ -1,6 +1,7 @@
 package com.haleluque.stocktrading.service;
 
 import com.haleluque.stocktrading.config.ConfigLoader;
+import com.haleluque.stocktrading.config.MarketConfigRepository;
 import com.haleluque.stocktrading.entity.MarketConfig;
 import com.haleluque.stocktrading.entity.PriceUpdateResult;
 import com.haleluque.stocktrading.entity.Stock;
@@ -24,14 +25,14 @@ class StockManagementServiceTest {
     Path tempDir;
 
     private MarketConfig marketConfig;
-    private ConfigLoader configLoader;
-    private StockManagementService service;
+    private MarketConfigRepository marketConfigRepository;
+    private StockManagement service;
 
     @BeforeEach
     void setUp() {
-        configLoader = new ConfigLoader(tempDir.resolve("market.json"));
+        marketConfigRepository = new ConfigLoader(tempDir.resolve("market.json"));
         marketConfig = sampleConfig();
-        service = new StockManagementService(marketConfig, configLoader);
+        service = new StockManagementService(marketConfig, marketConfigRepository);
     }
 
     // --- Option 2: consult day price ---
@@ -96,7 +97,7 @@ class StockManagementServiceTest {
     void updateDayPrice_persistsChangeToJson() {
         service.updateDayPrice("MSFT", new BigDecimal("15.50"));
 
-        MarketConfig reloaded = configLoader.load();
+        MarketConfig reloaded = marketConfigRepository.load();
         Stock msft = reloaded.getStocks().stream()
                 .filter(stock -> "MSFT".equals(stock.getSymbol()))
                 .findFirst()

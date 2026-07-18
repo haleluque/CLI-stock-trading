@@ -9,7 +9,7 @@ import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
-public class ConfigLoader {
+public class ConfigLoader implements MarketConfigRepository {
 
     public static final String DEFAULT_CLASSPATH = "config/market.json";
     public static final Path DEFAULT_FILE_PATH = Path.of("src/main/resources/config/market.json");
@@ -30,6 +30,7 @@ public class ConfigLoader {
         this.configFilePath = configFilePath;
     }
 
+    @Override
     public MarketConfig load() {
         if (Files.exists(configFilePath)) {
             return loadFromFile(configFilePath);
@@ -58,6 +59,7 @@ public class ConfigLoader {
         }
     }
 
+    @Override
     public void save(MarketConfig config) {
         try {
             Path parent = configFilePath.getParent();

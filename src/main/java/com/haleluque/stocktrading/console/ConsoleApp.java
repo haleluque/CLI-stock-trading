@@ -1,7 +1,7 @@
 package com.haleluque.stocktrading.console;
 
 import com.haleluque.stocktrading.entity.PriceUpdateResult;
-import com.haleluque.stocktrading.service.StockManagementService;
+import com.haleluque.stocktrading.service.StockManagement;
 
 import java.math.BigDecimal;
 import java.util.Scanner;
@@ -11,15 +11,15 @@ public class ConsoleApp {
     private static final String BACK = "back";
     private static final String EXIT = "exit";
 
-    private final StockManagementService stockManagementService;
+    private final StockManagement stockManagement;
     private final Scanner scanner;
 
-    public ConsoleApp(StockManagementService stockManagementService) {
-        this(stockManagementService, new Scanner(System.in));
+    public ConsoleApp(StockManagement stockManagement) {
+        this(stockManagement, new Scanner(System.in));
     }
 
-    public ConsoleApp(StockManagementService stockManagementService, Scanner scanner) {
-        this.stockManagementService = stockManagementService;
+    public ConsoleApp(StockManagement stockManagement, Scanner scanner) {
+        this.stockManagement = stockManagement;
         this.scanner = scanner;
     }
 
@@ -78,7 +78,7 @@ public class ConsoleApp {
             }
 
             try {
-                System.out.println(stockManagementService.getFormattedDayPrice(line));
+                System.out.println(stockManagement.getFormattedDayPrice(line));
             } catch (IllegalArgumentException ex) {
                 System.out.println("Error: " + ex.getMessage());
             }
@@ -108,8 +108,8 @@ public class ConsoleApp {
 
             try {
                 BigDecimal newPrice = new BigDecimal(tokens[2]);
-                PriceUpdateResult result = stockManagementService.updateDayPrice(tokens[1], newPrice);
-                System.out.println(stockManagementService.getFormattedPriceUpdate(result));
+                PriceUpdateResult result = stockManagement.updateDayPrice(tokens[1], newPrice);
+                System.out.println(stockManagement.getFormattedPriceUpdate(result));
             } catch (NumberFormatException ex) {
                 System.out.println("Error: nuevo_precio debe ser un número decimal mayor a 0.");
             } catch (IllegalArgumentException ex) {
